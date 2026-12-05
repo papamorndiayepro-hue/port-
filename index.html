@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mamadou Mourtala Sagna – Développeur web full stack</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0d;--panel:#161617;--line:#2a2a2c;--text:#f3f3f1;--muted:#a4a4a8;--red:#ff1f2d;--red-d:#d4101c;
+--display:'Anton','Impact','Arial Narrow',sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(4rem,9vw,7rem) 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;margin:0;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(2.6rem,7vw,4.8rem);margin-bottom:2.5rem}
+h2::after{content:"";display:block;width:64px;height:6px;background:var(--red);margin-top:1rem}
+h3{font-size:1.5rem;line-height:1.1}
+p{margin:0 0 1rem;max-width:62ch}
+.muted{color:var(--muted)}
+.ph{color:var(--red);font-weight:500}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:rgba(12,12,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-size:1.5rem;text-decoration:none;letter-spacing:.03em}
+.logo b{color:var(--red);font-weight:400}
+nav ul{display:flex;gap:1.8rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;padding:.4rem 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+nav a:hover{border-color:var(--red)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);width:46px;height:46px;border-radius:8px;cursor:pointer;font:inherit}
+.burger span{display:block;width:20px;height:2px;background:currentColor;margin:5px auto;transition:transform .25s,opacity .25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.6rem;border-radius:6px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 1rem var(--body);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.btn:hover{background:var(--red-d);border-color:var(--red-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--red);background:transparent}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;border-top:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-12vw;top:50%;width:min(60vw,640px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,31,45,.28),transparent 68%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:center;position:relative}
+.hero h1{font-size:clamp(3.6rem,13vw,10.5rem);line-height:.88}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--red)}
+.role{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.8rem);text-transform:uppercase;letter-spacing:.06em;margin:1.5rem 0 .5rem}
+.welcome{font-size:1.25rem;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+.photo{position:relative;justify-self:center;width:min(100%,360px)}
+.photo label{display:grid;place-items:center;text-align:center;aspect-ratio:4/5;border:2px dashed var(--red);border-radius:14px;background:var(--panel);cursor:pointer;overflow:hidden;padding:1rem;transition:background .2s}
+.photo label:hover{background:#1d1d1f}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:14px}
+.photo input{position:absolute;opacity:0;pointer-events:none}
+.photo input:focus-visible + label{outline:3px solid var(--red);outline-offset:3px}
+.photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--red);border-radius:14px;z-index:-1}
+
+/* hero entrance : un seul moment orchestré */
+@media (prefers-reduced-motion:no-preference){
+ .hero h1 span,.role,.welcome,.cta,.photo{opacity:0;transform:translateY(28px);animation:in .8s cubic-bezier(.2,.7,.2,1) forwards}
+ .hero h1 span:nth-child(2){animation-delay:.12s}
+ .role{animation-delay:.3s}.welcome{animation-delay:.4s}.cta{animation-delay:.5s}.photo{animation-delay:.35s}
+ @keyframes in{to{opacity:1;transform:none}}
+}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.facts{display:grid;gap:1rem;align-content:start}
+.fact{background:var(--panel);border-left:4px solid var(--red);padding:1rem 1.3rem;border-radius:0 8px 8px 0}
+.fact b{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:.02em}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.6rem}
+.skill h3{margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.tags li{border:1px solid var(--red);border-radius:999px;padding:.25rem .9rem;font-size:.92rem;color:var(--red)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--red);transform:translateY(-4px)}
+.thumb{aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#1b1b1d 0 14px,#202022 14px 28px);display:grid;place-items:center;color:var(--muted);font-size:.95rem;text-align:center;padding:1rem}
+.card .body{padding:1.4rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card .body p{flex:1;margin:0;color:var(--muted)}
+.card .btn{margin-top:.8rem;align-self:flex-start;min-height:44px;padding:.5rem 1.2rem}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:3px solid var(--red);display:grid;gap:2rem}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:calc(-1.6rem - 9px);top:.55rem;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.timeline .date{color:var(--red);font-weight:700}
+.timeline h3{margin:.2rem 0 .4rem}
+
+/* contact */
+.contact{text-align:center}
+.contact h2::after{margin-inline:auto}
+.contact p{margin-inline:auto}
+.mail{display:inline-block;font-family:var(--display);font-size:clamp(1.5rem,5.4vw,3.4rem);text-decoration:none;word-break:break-all;margin:.5rem 0 1.8rem;border-bottom:4px solid var(--red);transition:color .2s}
+.mail:hover{color:var(--red)}
+.socials{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+footer{padding:2rem 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.92rem}
+
+[hidden]{display:none!important}
+.hero .wrap{grid-template-columns:1fr}
+.hero.has-photo .wrap{grid-template-columns:1.3fr .7fr}
+.photo{aspect-ratio:4/5}
+.thumb{display:block;padding:0;background:radial-gradient(circle at 75% 15%,rgba(255,31,45,.22),transparent 60%),#121213}
+.thumb svg{width:100%;height:100%;display:block}
+#rights{user-select:none;-webkit-user-select:none;cursor:default}
+.admin{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1.25rem;background:rgba(0,0,0,.78)}
+.admin-panel{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--red);border-radius:14px;padding:1.6rem}
+.admin-panel h3{font-size:2rem;margin-bottom:.8rem}
+.admin-panel input[type=file]{width:100%;margin:.4rem 0 1rem;color:var(--text);font:inherit}
+.admin-panel img{width:140px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid var(--red);margin-bottom:1rem}
+.admin-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+/* responsive */
+@media (max-width:900px){
+ .hero .wrap,.hero.has-photo .wrap,.about{grid-template-columns:1fr}
+ .photo{order:-1;width:min(70%,300px);justify-self:start;margin-bottom:1rem}
+ .skills,.projects{grid-template-columns:1fr}
+ .burger{display:block}
+ nav{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+ nav.open{display:block}
+ nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}
+ nav a{display:block;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:1.1rem}
+}
+@media (min-width:600px) and (max-width:900px){.skills,.projects{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#accueil" aria-label="Accueil">M<b>.</b>M<b>.</b>SAGNA</a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Navigation principale">
+   <ul>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+ <div class="wrap">
+  <div>
+   <h1><span>Mamadou</span><span>Mourtala</span><span class="r">Sagna</span></h1>
+   <p class="role">Développeur web full stack</p>
+   <p class="welcome">Bienvenue sur mon portfolio. [Votre phrase d’accueil personnelle]</p>
+   <p class="muted">Je conçois et développe des applications web, de l’interface au serveur. [Courte présentation de votre métier, 1 à 2 phrases]</p>
+   <div class="cta">
+    <a class="btn" href="#projets">Voir mes projets</a>
+    <a class="btn ghost" href="#contact">Me contacter</a>
+   </div>
+  </div>
+  <div class="photo" id="photo" hidden><img id="photo-img" alt="Photo de Mamadou Mourtala Sagna"></div>
+ </div>
+</section>
+
+<section id="apropos">
+ <div class="wrap about">
+  <div>
+   <h2>À propos</h2>
+   <p>[Présentez-vous en quelques phrases : qui vous êtes, ce qui vous motive dans le développement web.]</p>
+   <p>[Décrivez votre façon de travailler et le type de projets que vous recherchez.]</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>Métier</b>Développeur web full stack</div>
+   <div class="fact"><b>Localisation</b><span class="ph">[Ville, pays]</span></div>
+   <div class="fact"><b>Disponibilité</b><span class="ph">[Ex. : disponible pour un poste ou une mission]</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="competences">
+ <div class="wrap">
+  <h2>Compétences</h2>
+  <div class="skills">
+   <div class="skill"><h3>Langages</h3><ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>PHP</li><li>Java</li><li>SQL</li></ul></div>
+   <div class="skill"><h3>Frameworks</h3><ul class="tags"><li>[framework 1]</li><li>[framework 2]</li><li>[framework 3]</li></ul></div>
+   <div class="skill"><h3>Outils</h3><ul class="tags"><li>[outil 1]</li><li>[outil 2]</li><li>[outil 3]</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="projets">
+ <div class="wrap">
+  <h2>Projets</h2>
+  <div class="projects">
+   <article class="card">
+    <div class="thumb" role="img" aria-label="Illustration du projet 1"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="30" width="240" height="150" rx="10" fill="#1a1a1c" stroke="#2f2f32"/><path d="M40 52h240" stroke="#2f2f32"/><circle cx="56" cy="41" r="4" fill="var(--red)"/><circle cx="70" cy="41" r="4" fill="#3a3a3d"/><circle cx="84" cy="41" r="4" fill="#3a3a3d"/><rect x="60" y="72" width="110" height="12" rx="3" fill="#f3f3f1"/><rect x="60" y="94" width="80" height="6" rx="3" fill="#4a4a4e"/><rect x="60" y="108" width="95" height="6" rx="3" fill="#4a4a4e"/><rect x="60" y="130" width="56" height="20" rx="4" fill="var(--red)"/><circle cx="228" cy="116" r="38" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="228" cy="116" r="22" fill="var(--red)" opacity=".85"/></svg></div>
+    <div class="body"><h3>[Nom du projet 1]</h3><p>[Description : objectif, technologies utilisées, votre rôle.]</p><a class="btn ghost" href="[lien-projet-1]">Voir le projet</a></div>
+   </article>
+   <article class="card">
+    <div class="thumb" role="img" aria-label="Illustration du projet 2"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="70" cy="62" r="26" fill="none" stroke="#3a3a3d" stroke-width="2"/><circle cx="258" cy="142" r="30" fill="var(--red)" opacity=".9"/><rect x="115" y="16" width="90" height="170" rx="16" fill="#1a1a1c" stroke="#3a3a3d" stroke-width="2"/><rect x="146" y="24" width="28" height="4" rx="2" fill="#3a3a3d"/><rect x="126" y="134" width="12" height="38" rx="2" fill="#4a4a4e"/><rect x="146" y="114" width="12" height="58" rx="2" fill="#4a4a4e"/><rect x="166" y="98" width="12" height="74" rx="2" fill="#4a4a4e"/><rect x="186" y="72" width="12" height="100" rx="2" fill="var(--red)"/><path d="M126 84L152 66L172 76L192 48" fill="none" stroke="#f3f3f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="body"><h3>[Nom du projet 2]</h3><p>[Description : objectif, technologies utilisées, votre rôle.]</p><a class="btn ghost" href="[lien-projet-2]">Voir le projet</a></div>
+   </article>
+   <article class="card">
+    <div class="thumb" role="img" aria-label="Illustration du projet 3"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M62 51L132 82M258 51L188 82M62 149L132 118M258 149L188 118" stroke="#3a3a3d" stroke-width="2"/><g fill="#1a1a1c" stroke="#4a4a4e" stroke-width="2"><rect x="40" y="35" width="44" height="32" rx="8"/><rect x="236" y="35" width="44" height="32" rx="8"/><rect x="40" y="133" width="44" height="32" rx="8"/><rect x="236" y="133" width="44" height="32" rx="8"/></g><g fill="var(--red)"><circle cx="62" cy="51" r="5"/><circle cx="258" cy="51" r="5"/><circle cx="62" cy="149" r="5"/><circle cx="258" cy="149" r="5"/></g><rect x="130" y="70" width="60" height="60" rx="12" fill="var(--red)"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="150,90 140,100 150,110"/><polyline points="170,90 180,100 170,110"/></g></svg></div>
+    <div class="body"><h3>[Nom du projet 3]</h3><p>[Description : objectif, technologies utilisées, votre rôle.]</p><a class="btn ghost" href="[lien-projet-3]">Voir le projet</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="parcours">
+ <div class="wrap">
+  <h2>Parcours</h2>
+  <ol class="timeline">
+   <li><span class="date">[Année – Année]</span><h3>[Poste ou formation]</h3><p class="muted">[Entreprise ou établissement] – [Ce que vous y avez fait ou appris]</p></li>
+   <li><span class="date">[Année – Année]</span><h3>[Poste ou formation]</h3><p class="muted">[Entreprise ou établissement] – [Ce que vous y avez fait ou appris]</p></li>
+   <li><span class="date">[Année – Année]</span><h3>[Poste ou formation]</h3><p class="muted">[Entreprise ou établissement] – [Ce que vous y avez fait ou appris]</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <p>Un projet, une offre, une question ? Écrivez-moi.</p>
+  <a class="mail" href="mailto:mourtalasagna3@gmail.com">mourtalasagna3@gmail.com</a>
+  <div class="socials">
+   <a class="btn" href="mailto:mourtalasagna3@gmail.com">Envoyer un e-mail</a>
+   <a class="btn ghost" href="[lien-linkedin]" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn ghost" href="[lien-github]" target="_blank" rel="noopener">GitHub</a>
+   <a class="btn ghost" href="[autre-lien]" target="_blank" rel="noopener">[Autre réseau]</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap" id="rights">© <span id="y">2026</span> Mamadou Mourtala Sagna. Tous droits réservés.</div></footer>
+
+<div class="admin" id="admin" hidden>
+ <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+  <h3 id="admin-title">Administration</h3>
+  <p class="muted">Ajoutez votre photo de profil. Elle apparaîtra sur la page d’accueil et sera mémorisée dans ce navigateur.</p>
+  <input type="file" id="admin-file" accept="image/*">
+  <img id="admin-prev" alt="Aperçu de la photo" hidden>
+  <p id="admin-msg" class="ph" role="status"></p>
+  <div class="admin-actions">
+   <button class="btn" id="admin-save" type="button">Enregistrer la photo</button>
+   <button class="btn ghost" id="admin-del" type="button">Supprimer la photo</button>
+   <button class="btn ghost" id="admin-close" type="button">Fermer</button>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+ var b=document.querySelector('.burger'),n=document.getElementById('menu');
+ function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');n.classList.toggle('open',o)}
+ b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+ n.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+ document.getElementById('y').textContent=new Date().getFullYear();
+ var hero=document.querySelector('.hero'),ph=document.getElementById('photo'),pi=document.getElementById('photo-img');
+ function show(src){if(src){pi.src=src;ph.hidden=false;hero.classList.add('has-photo')}else{pi.removeAttribute('src');ph.hidden=true;hero.classList.remove('has-photo')}}
+ try{show(localStorage.getItem('portfolio_photo'))}catch(e){}
+ var ad=document.getElementById('admin'),msg=document.getElementById('admin-msg'),prev=document.getElementById('admin-prev'),file=document.getElementById('admin-file'),pending=null,last=null,count=0,t0=0;
+ function openAdmin(){last=document.activeElement;ad.hidden=false;file.focus()}
+ function closeAdmin(){ad.hidden=true;if(last&&last.focus)last.focus()}
+ document.getElementById('rights').addEventListener('click',function(){var now=Date.now();count=(now-t0<1500)?count+1:1;t0=now;if(count>=5){count=0;openAdmin()}});
+ document.getElementById('admin-close').addEventListener('click',closeAdmin);
+ ad.addEventListener('click',function(e){if(e.target===ad)closeAdmin()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ad.hidden)closeAdmin()});
+ file.addEventListener('change',function(){
+  var f=file.files&&file.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+   var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   pending=c.toDataURL('image/jpeg',.85);prev.src=pending;prev.hidden=false;msg.textContent='Aperçu prêt. Cliquez sur Enregistrer la photo.';
+  };im.onerror=function(){msg.textContent='Ce fichier n’est pas une image valide.'};im.src=r.result};r.readAsDataURL(f);
+ });
+ document.getElementById('admin-save').addEventListener('click',function(){
+  if(!pending){msg.textContent='Choisissez d’abord une image.';return}
+  show(pending);
+  try{localStorage.setItem('portfolio_photo',pending);msg.textContent='Photo enregistrée.'}catch(e){msg.textContent='Photo affichée, mais non mémorisée sur cet appareil.'}
+ });
+ document.getElementById('admin-del').addEventListener('click',function(){
+  show(null);pending=null;prev.hidden=true;file.value='';
+  try{localStorage.removeItem('portfolio_photo')}catch(e){}
+  msg.textContent='Photo supprimée.';
+ });
+})();
+</script>
+</body>
+</html>
